@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>สุขสันต์วันครบรอบแต่งงาน</title>
+  <meta name="description" content="เว็บไซต์บอกรักในวันครบรอบแต่งงานของเรา" />
+  <style>
+    /* ======= ตั้งค่าสี/ธีมหลัก ======= */
+    :root{
+      --bg:#0f0f14;
+      --card:#16161d;
+      --soft:#1f1f2a;
+      --text:#f7f7fb;
+      --muted:#bcbcd2;
+      --accent:#ff6b9e;   /* ชมพูพาสเทล */
+      --accent2:#ffd166;  /* เหลืองอุ่น */
+      --ring:0 0 0 2px rgba(255,107,158,.25);
+      --radius:16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Prompt", "Sarabun", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 80% -20%, rgba(255,107,158,.15), transparent 60%) , radial-gradient(900px 600px at -10% 20%, rgba(255,209,102,.12), transparent 60%), var(--bg);
+      line-height:1.6;
+    }
+
+    a{color:var(--accent);text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{width:min(1100px, 92vw); margin-inline:auto}
+
+    /* ======= พื้นหลังหัวใจลอย ======= */
+    .hearts{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:-1}
+    .heart{
+      position:absolute; width:16px; height:16px; transform:rotate(45deg);
+      background: linear-gradient(135deg, var(--accent), #ff8fb3);
+      animation: floatUp var(--dur) linear infinite;
+      filter: drop-shadow(0 0 8px rgba(255,107,158,.4));
+    }
+    .heart::before,.heart::after{
+      content:""; position:absolute; width:16px; height:16px; border-radius:50%;
+      background:inherit;
+    }
+    .heart::before{left:-8px}
+    .heart::after{top:-8px}
+    @keyframes floatUp{
+      from{transform:translateY(110vh) rotate(45deg) scale(var(--s))}
+      to{transform:translateY(-10vh) rotate(45deg) scale(var(--s))}
+    }
+
+    /* ======= Hero ======= */
+    header.hero{
+      padding:72px 0 36px;
+      text-align:center;
+    }
+    .badge{
+      display:inline-block; padding:.35rem .75rem; border:1px solid rgba(255,255,255,.12);
+      border-radius:999px; color:var(--muted); backdrop-filter: blur(6px);
+      background: rgba(255,255,255,.04);
+    }
+    h1{
+      font-size:clamp(28px, 5vw, 56px);
+      margin:18px 0 10px; letter-spacing:.5px;
+    }
+    .names{
+      font-weight:700; background:linear-gradient(90deg, #fff, #ffd6e5 50%, #fff);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .subtitle{color:var(--muted); font-size:clamp(14px, 2.4vw, 18px)}
+    .hero-card{
+      margin:26px auto 0; padding:22px; border-radius:var(--radius); box-shadow:var(--shadow);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12); width:min(820px, 96%);
+    }
+
+    /* ======= แผงตัวเลขน่ารัก ๆ ======= */
+    .stats{
+      display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:14px;
+    }
+    .stat{
+      background:var(--card); border:1px solid rgba(255,255,255,.08);
+      border-radius:14px; padding:16px;
+    }
+    .stat strong{display:block; font-size:clamp(22px,3.6vw,34px)}
+    .stat span{color:var(--muted); font-size:13px}
+
+    /* ======= Section card ======= */
+    section{padding:28px 0}
+    .card{
+      background:var(--card); border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius); box-shadow:var(--shadow);
+      padding:22px;
+    }
+    h2{
+      font-size:clamp(22px, 3.6vw, 32px);
+      margin:0 0 8px;
+    }
+    p.lead{color:var(--muted); margin:0 0 18px}
+
+    /* ======= แกลเลอรี ======= */
+    .gallery{
+      display:grid; gap:10px;
+      grid-template-columns: repeat(auto-fill, minmax(150px,1fr));
+    }
+    .photo{
+      position:relative; border-radius:12px; overflow:hidden; aspect-ratio:1/1;
+      background:var(--soft); border:1px solid rgba(255,255,255,.08);
+    }
+    .photo img{width:100%; height:100%; object-fit:cover}
+    .photo::after{
+      content:"❤"; position:absolute; right:10px; bottom:6px; opacity:.8; font-size:14px;
+      text-shadow:0 2px 6px rgba(0,0,0,.35);
+    }
+
+    /* ======= ไทม์ไลน์ ======= */
+    .timeline{position:relative; padding-left:18px}
+    .timeline::before{
+      content:""; position:absolute; left:7px; top:4px; bottom:4px; width:2px; background:rgba(255,255,255,.15)
+    }
+    .tl-item{position:relative; margin:14px 0; padding-left:18px}
+    .tl-item::before{
+      content:""; position:absolute; left:-1px; top:6px; width:10px; height:10px; border-radius:50%;
+      background:var(--accent); box-shadow:0 0 0 3px rgba(255,107,158,.2)
+    }
+    .tl-item h3{margin:0 0 4px; font-size:18px}
+    .tl-item p{margin:0; color:var(--muted)}
+
+    /* ======= ปุ่มต่าง ๆ ======= */
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; border-radius:999px; padding:10px 16px;
+      border:1px solid rgba(255,255,255,.15); background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      color:var(--text); cursor:pointer; transition:transform .15s ease, box-shadow .15s ease; user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 10px 20px rgba(0,0,0,.25)}
+    .btn .dot{width:8px; height:8px; border-radius:50%; background:var(--accent)}
+
+    /* ======= ฟุตเตอร์ ======= */
+    footer{padding:30px 0 44px; text-align:center; color:var(--muted)}
+
+    /* ======= ตอบสนองหน้าจอเล็ก ======= */
+    @media (max-width: 720px){
+      .stats{grid-template-columns: repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== พื้นหลังหัวใจลอยแบบสุ่ม ===== -->
+  <div class="hearts" id="hearts"></div>
+
+  <header class="hero">
+    <div class="container">
+      <span class="badge">Happy Anniversary 💍</span>
+      <h1 class="names">[ชื่อคนที่ 1] ❤ [ชื่อคนที่ 2]</h1>
+      <p class="subtitle">“ขอบคุณที่จับมือกันเสมอ วันนี้และตลอดไป”</p>
+
+      <div class="hero-card">
+        <!--
+          ✅ วิธีตั้งค่า:
+          1) เปลี่ยนวันที่แต่งงานใน data-wedding="YYYY-MM-DD"
+          2) เปลี่ยนชื่อที่บรรทัด <h1> ด้านบน
+        -->
+        <div id="counters" class="stats" data-wedding="2021-08-21"></div>
+
+        <div style="margin-top:12px">
+          <button class="btn" id="playBtn" aria-label="เล่นเพลงรัก">
+            <span class="dot"></span> เปิดเพลงของเรา
+          </button>
+        </div>
+        <!-- ใส่เพลงของคุณเอง: เปลี่ยน src เป็นไฟล์ mp3 ในโฟลเดอร์เดียวกัน -->
+        <audio id="song" src="song.mp3" preload="none"></audio>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <div class="card">
+        <h2>ข้อความถึงคนที่รัก</h2>
+        <p class="lead">
+          ถึงที่รัก, ขอบคุณที่เติมเต็มทุกวันของเราให้มีความหมาย ไม่ว่าจะยิ้มหรือหยดน้ำตา
+          เราพร้อมจะเดินข้าง ๆ กันเสมอ รักวันนี้มากกว่าวันแรก และจะรักพรุ่งนี้มากกว่าวันนี้ 💖
+        </p>
+        <p style="margin:0">
+          <em>— เขียนด้วยรักจากใจของคุณ ปรับข้อความนี้ได้ตามต้องการ</em>
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2>ภาพความทรงจำ</h2>
+        <p class="lead">เลือกรูปโปรดของเรา ใส่แทนภาพตัวอย่างนี้ได้เลย</p>
+        <div class="gallery">
+          <!-- เปลี่ยน src เป็นไฟล์รูปของคุณ (เช่น img/1.jpg) -->
+          <div class="photo"><img src="https://images.unsplash.com/photo-1522673607200-bddd17b1853d?q=80&w=1200&auto=format&fit=crop" alt="memory 1"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" alt="memory 2"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=1200&auto=format&fit=crop" alt="memory 3"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1485871882256-91f3a38892b6?q=80&w=1200&auto=format&fit=crop" alt="memory 4"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop" alt="memory 5"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop" alt="memory 6"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2>ไทม์ไลน์เส้นทางความรัก</h2>
+        <p class="lead">เพิ่มเหตุการณ์สำคัญของเราได้ไม่จำกัด</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <h3>ครั้งแรกที่พบกัน</h3>
+            <p>28 ก.ค. 2018 – ร้านกาแฟหน้ามหา’ลัย โต๊ะเดิมที่เราชอบ</p>
+          </div>
+          <div class="tl-item">
+            <h3>ทริปแรกด้วยกัน</h3>
+            <p>10 ธ.ค. 2019 – เขาค้อ ดูทะเลหมอกด้วยกัน</p>
+          </div>
+          <div class="tl-item">
+            <h3>วันขอแต่งงาน</h3>
+            <p>14 ก.พ. 2021 – ประโยค “แต่งงานกับเรานะ” ที่ยังดังอยู่ในใจ</p>
+          </div>
+          <div class="tl-item">
+            <h3>วันแต่งงาน</h3>
+            <p>21 ส.ค. 2021 – จุดเริ่มต้นของคำว่า “ครอบครัว”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    ทำด้วยรัก 💗  |  ปรับแต่งได้ทั้งหมดในไฟล์เดียว
+  </footer>
+
+  <script>
+    /* ========== สร้างหัวใจลอยสุ่มขนาด/ตำแหน่ง ========== */
+    (function makeHearts(){
+      const wrap = document.getElementById('hearts');
+      const NUM = 28; // จำนวนหัวใจ
+      for(let i=0;i<NUM;i++){
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.style.left = Math.random()*100 + 'vw';
+        h.style.setProperty('--s', (0.6 + Math.random()*1.2).toFixed(2));
+        h.style.setProperty('--dur', (12 + Math.random()*12).toFixed(2) + 's');
+        h.style.opacity = (0.35 + Math.random()*0.55).toFixed(2);
+        wrap.appendChild(h);
+      }
+    })();
+
+    /* ========== ตัวนับวัน/เวลา ========== 
+       - แสดง: ปี เดือน วัน ตั้งแต่วันแต่งงาน
+       - แสดง: เวลานับถอยหลังสู่ครบรอบถัดไป
+    */
+    function pluralTH(n, unit){
+      // หน่วยไทยง่าย ๆ
+      return `${n} ${unit}`;
+    }
+
+    function diffYMD(from, to){
+      // คำนวณส่วนต่างแบบคร่าว ๆ (ปี/เดือน/วัน)
+      let years = to.getFullYear() - from.getFullYear();
+      let months = to.getMonth() - from.getMonth();
+      let days = to.getDate() - from.getDate();
+      if (days < 0) {
+        const prevMonth = new Date(to.getFullYear(), to.getMonth(), 0).getDate();
+        days += prevMonth;
+        months -= 1;
+      }
+      if (months < 0) {
+        months += 12;
+        years -= 1;
+      }
+      return {years, months, days};
+    }
+
+    function nextAnniversary(from, now=new Date()){
+      let next = new Date(now.getFullYear(), from.getMonth(), from.getDate());
+      if(next < now){ next = new Date(now.getFullYear()+1, from.getMonth(), from.getDate()); }
+      return next;
+    }
+
+    function fmt2(n){ return n.toString().padStart(2,'0'); }
+
+    function renderCounters(){
+      const el = document.getElementById('counters');
+      const weddingStr = el.dataset.wedding; // รูปแบบ YYYY-MM-DD
+      const wedding = new Date(weddingStr+"T00:00:00");
+      const now = new Date();
+
+      // 1) เวลากี่ปี/เดือน/วันด้วยกัน
+      const ymd = diffYMD(wedding, now);
+
+      // 2) เวลากี่วันทั้งหมด
+      const ms = now - wedding;
+      const totalDays = Math.floor(ms / (1000*60*60*24));
+
+      // 3) เวลาถึงครบรอบถัดไป
+      const nxt = nextAnniversary(wedding, now);
+      const remainMs = nxt - now;
+      const d = Math.floor(remainMs/(1000*60*60*24));
+      const h = Math.floor((remainMs%(1000*60*60*24))/(1000*60*60));
+      const m = Math.floor((remainMs%(1000*60*60))/(1000*60));
+      const s = Math.floor((remainMs%(1000*60))/1000);
+
+      el.innerHTML = `
+        <div class="stat">
+          <strong>${pluralTH(ymd.years,'ปี')} ${pluralTH(ymd.months,'เดือน')} ${pluralTH(ymd.days,'วัน')}</strong>
+          <span>ระยะเวลาที่เราเป็นครอบครัว</span>
+        </div>
+        <div class="stat">
+          <strong>${totalDays.toLocaleString()}</strong>
+          <span>วันทั้งหมดที่มีกันและกัน</span>
+        </div>
+        <div class="stat">
+          <strong>${fmt2(d)}:${fmt2(h)}:${fmt2(m)}:${fmt2(s)}</strong>
+          <span>นับถอยหลังสู่วันครบรอบถัดไป</span>
+        </div>
+        <div class="stat">
+          <strong>${wedding.toLocaleDateString('th-TH')}</strong>
+          <span>วันแต่งงานของเรา</span>
+        </div>
+      `;
+    }
+
+    renderCounters();
+    setInterval(renderCounters, 1000);
+
+    /* ========== ปุ่มเล่นเพลง ========== */
+    const playBtn = document.getElementById('playBtn');
+    const song = document.getElementById('song');
+    let playing = false;
+    playBtn.addEventListener('click', async ()=>{
+      try{
+        if(!playing){ await song.play(); playing = true; playBtn.innerHTML = '<span class="dot"></span> หยุดเพลง'; }
+        else{ song.pause(); playing = false; playBtn.innerHTML = '<span class="dot"></span> เปิดเพลงของเรา'; }
+      }catch(e){
+        alert('ใส่ไฟล์ song.mp3 ข้างไฟล์นี้ก่อนน้า ♫');
+      }
+    });
+
+    /* ======= เคล็ดลับเล็ก ๆ =======
+      - ใส่เว็บไซต์นี้ในโทรศัพท์แล้ว "Add to Home Screen" จะเหมือนแอปน่ารัก ๆ ของเรา
+    */
+  </script>
+</body>
+</html>
